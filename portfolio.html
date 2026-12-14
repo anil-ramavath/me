@@ -1,611 +1,1637 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anil Kumar Ramavath — Senior Technical DevOps &amp; Container Platform Engineer</title>
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#060911;--bg2:#0c111d;--card:rgba(17,24,39,.65);
-  --accent:#00d4ff;--accent2:#6366f1;--accent3:#a855f7;--pink:#ec4899;
-  --text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;
-  --glass:rgba(255,255,255,.04);--glass-border:rgba(255,255,255,.09);
-  --radius:18px;
-}
-html{scroll-behavior:smooth;font-size:16px}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
-a{color:var(--accent);text-decoration:none;transition:color .3s}
-a:hover{color:var(--accent3)}
-::selection{background:var(--accent);color:var(--bg)}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anil Kumar Ramavath — DevSecOps Engineer &amp; Cloud Architect</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
 
-/* ─── SCROLL PROGRESS ─── */
-#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--pink));z-index:2000;box-shadow:0 0 12px rgba(0,212,255,.7);transition:width .1s linear}
+    :root {
+      --bg: #060911;
+      --bg2: #0c111d;
+      --card: rgba(17, 24, 39, .65);
+      --accent: #00d4ff;
+      --accent2: #6366f1;
+      --accent3: #a855f7;
+      --pink: #ec4899;
+      --text: #f1f5f9;
+      --text2: #94a3b8;
+      --text3: #64748b;
+      --glass: rgba(255, 255, 255, .04);
+      --glass-border: rgba(255, 255, 255, .09);
+      --radius: 18px;
+    }
 
-/* ─── CINEMATIC AMBIENT ORBS ─── */
-.ambient-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18;animation:orbDrift 18s ease-in-out infinite alternate}
-.orb-1{width:480px;height:480px;background:var(--accent2);top:-120px;left:-100px}
-.orb-2{width:420px;height:420px;background:var(--accent);bottom:10%;right:-120px;animation-delay:-6s}
-.orb-3{width:340px;height:340px;background:var(--pink);top:45%;left:35%;opacity:.1;animation-delay:-12s}
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px
+    }
 
-/* ─── NAV ─── */
-nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:background .4s,box-shadow .4s,border-color .4s;border-bottom:1px solid transparent}
-nav.scrolled{background:rgba(6,9,17,.85);backdrop-filter:blur(18px);box-shadow:0 8px 32px rgba(0,0,0,.5);border-bottom-color:var(--glass-border)}
-.nav-logo{font-size:1.3rem;font-weight:800;letter-spacing:1px;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{display:flex;gap:1.8rem;list-style:none}
-.nav-links a{color:var(--text2);font-size:.9rem;font-weight:500;position:relative;padding-bottom:4px}
-.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
-.nav-links a:hover{color:var(--text)}
-.nav-links a:hover::after{width:100%}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
-.hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:transform .3s,opacity .3s}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden
+    }
 
-/* ─── HERO ─── */
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:6.5rem 2rem 4rem}
-#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(99,102,241,.16) 0%,transparent 60%),radial-gradient(ellipse at 70% 80%,rgba(0,212,255,.12) 0%,transparent 55%);z-index:0}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 40%,transparent 80%);z-index:0}
-.hero-content{position:relative;z-index:2;text-align:center;max-width:860px}
-.hero-avatar-wrap{position:relative;width:148px;height:148px;margin:0 auto 1.6rem;opacity:0;animation:fadeUp .8s .15s forwards,floatSlow 5s ease-in-out 1s infinite}
-.hero-avatar-wrap::before{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--pink),var(--accent));animation:spinGlow 4s linear infinite;z-index:0}
-.hero-avatar-wrap::after{content:'';position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.4),transparent 70%);filter:blur(14px);animation:pulseGlow 3s ease-in-out infinite;z-index:-1}
-.hero-avatar{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg);display:block}
-.hero-greeting{font-size:1rem;color:var(--accent);font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:.8rem;opacity:0;animation:fadeUp .8s .3s forwards}
-.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:800;line-height:1.1;margin-bottom:1rem;opacity:0;animation:fadeUp .8s .5s forwards}
-.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--pink));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradientShift 6s ease infinite}
-.hero-title-line{color:var(--text2);font-size:clamp(1.05rem,2.5vw,1.45rem);font-weight:400;margin-bottom:1.4rem;opacity:0;animation:fadeUp .8s .7s forwards;display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
-.typing-wrapper{display:inline-block;position:relative}
-#typed-text{color:var(--accent);font-weight:600}
-.cursor{display:inline-block;width:2px;height:1.2em;background:var(--accent);margin-left:2px;vertical-align:text-bottom;animation:blink 1s infinite}
-.hero-tagline{color:var(--text2);font-size:1.02rem;max-width:680px;margin:0 auto 2rem;opacity:0;animation:fadeUp .8s .9s forwards}
-.hero-cta{display:inline-flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .8s 1.1s forwards}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.9rem;border-radius:50px;font-size:.95rem;font-weight:600;transition:transform .3s,box-shadow .3s,border-color .3s;cursor:pointer;border:none;position:relative;overflow:hidden}
-.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 20px rgba(0,212,255,.25)}
-.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 10px 35px rgba(0,212,255,.45);color:#fff}
-.btn-outline{background:rgba(255,255,255,.03);border:1.5px solid var(--glass-border);color:var(--text);backdrop-filter:blur(8px)}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,212,255,.15)}
-.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);opacity:0;animation:fadeUp .8s 1.4s forwards;z-index:2}
-.scroll-indicator span{display:block;width:24px;height:38px;border:2px solid var(--text3);border-radius:12px;position:relative}
-.scroll-indicator span::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:4px;height:8px;background:var(--accent);border-radius:2px;animation:scrollDot 2s infinite}
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color .3s
+    }
 
-/* ─── SECTIONS ─── */
-section{padding:5.5rem 2rem;position:relative;z-index:1}
-.section-inner{max-width:1120px;margin:0 auto}
-.section-header{text-align:center;margin-bottom:3.5rem}
-.section-label{font-size:.82rem;color:var(--accent);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:.5rem}
-.section-title{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800}
-.section-title span{background:linear-gradient(135deg,var(--accent),var(--accent2),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    a:hover {
+      color: var(--accent3)
+    }
 
-/* ─── ABOUT ─── */
-#about{background:var(--bg2)}
-.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
-.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
-.stat-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:1.5rem 1.2rem;text-align:center;transition:transform .35s,border-color .35s,box-shadow .35s;backdrop-filter:blur(10px)}
-.stat-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 12px 32px rgba(0,212,255,.12)}
-.stat-number{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.stat-label{font-size:.82rem;color:var(--text3);margin-top:.3rem;font-weight:500}
-.about-text{color:var(--text2);font-size:1.02rem}
-.about-info{display:flex;flex-direction:column;gap:.65rem;margin-top:1.6rem}
-.about-info-item{display:flex;align-items:center;gap:.6rem;color:var(--text2);font-size:.95rem;flex-wrap:wrap}
-.about-info-item .label{color:var(--text3);min-width:90px;font-weight:600;font-size:.85rem}
+    ::selection {
+      background: var(--accent);
+      color: var(--bg)
+    }
 
-/* ─── SKILLS ─── */
-.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
-.skill-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.8rem;backdrop-filter:blur(12px);transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
-.skill-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(0,212,255,.08),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
-.skill-card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 16px 42px rgba(0,212,255,.12)}
-.skill-card:hover::before{opacity:1}
-.skill-card-title{font-size:1.05rem;font-weight:700;margin-bottom:1.1rem;display:flex;align-items:center;gap:.7rem}
-.skill-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;flex-shrink:0;box-shadow:0 4px 14px rgba(0,212,255,.25)}
-.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
-.skill-tag{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.16);color:var(--accent);padding:.35rem .8rem;border-radius:20px;font-size:.8rem;font-weight:500;transition:background .3s,transform .2s,box-shadow .2s}
-.skill-tag:hover{background:rgba(0,212,255,.2);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,212,255,.2)}
+    /* ─── SCROLL PROGRESS ─── */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--pink));
+      z-index: 2000;
+      box-shadow: 0 0 12px rgba(0, 212, 255, .7);
+      transition: width .1s linear
+    }
 
-/* ─── EXPERIENCE ─── */
-#experience{background:var(--bg2)}
-.timeline{position:relative;padding-left:2.5rem}
-.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),var(--pink),transparent)}
-.timeline-item{position:relative;margin-bottom:2.5rem;opacity:0;transform:translateY(30px)}
-.timeline-item.visible{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .7s ease}
-.timeline-dot{position:absolute;left:-2.5rem;top:.4rem;width:14px;height:14px;background:var(--bg);border:3px solid var(--accent);border-radius:50%;transform:translateX(-6px);z-index:1;box-shadow:0 0 12px var(--accent)}
-.timeline-date{font-size:.85rem;color:var(--accent);font-weight:600;margin-bottom:.4rem}
-.timeline-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:1.8rem;backdrop-filter:blur(12px);transition:border-color .3s,box-shadow .3s}
-.timeline-card:hover{border-color:var(--accent);box-shadow:0 12px 36px rgba(0,212,255,.08)}
-.timeline-card h3{font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
-.timeline-card .company{color:var(--accent2);font-weight:600;font-size:.95rem;margin-bottom:1rem}
-.timeline-card ul{list-style:none;display:flex;flex-direction:column;gap:.65rem}
-.timeline-card li{color:var(--text2);font-size:.93rem;padding-left:1.3rem;position:relative}
-.timeline-card li::before{content:'▹';position:absolute;left:0;color:var(--accent);font-weight:700}
-.timeline-card li strong{color:var(--text)}
+    /* ─── CINEMATIC AMBIENT ORBS ─── */
+    .ambient-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden
+    }
 
-/* ─── EDUCATION & CERTS ─── */
-.edu-cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
-.info-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:2rem;backdrop-filter:blur(12px);transition:transform .35s,border-color .35s,box-shadow .35s}
-.info-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 36px rgba(0,212,255,.1)}
-.info-card-label{font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1rem}
-.info-card h3{font-size:1.15rem;font-weight:700;margin-bottom:.3rem}
-.info-card p{color:var(--text2);font-size:.92rem;margin-bottom:.3rem}
-.info-card .meta{color:var(--text3);font-size:.85rem}
-.cert-list{display:flex;flex-direction:column;gap:1rem}
-.cert-item{display:flex;align-items:center;gap:.9rem}
-.cert-badge{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.82rem;flex-shrink:0;box-shadow:0 4px 12px rgba(0,212,255,.2)}
-.cert-info h4{font-size:.95rem;font-weight:600}
-.cert-info p{color:var(--text3);font-size:.85rem;margin:0}
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .18;
+      animation: orbDrift 18s ease-in-out infinite alternate
+    }
 
-/* ─── PROJECTS ─── */
-#projects{background:var(--bg2)}
-.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
-.project-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:2rem;backdrop-filter:blur(12px);transition:transform .35s,border-color .35s,box-shadow .35s}
-.project-card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 16px 40px rgba(0,212,255,.12)}
-.project-card h3{font-size:1.12rem;font-weight:700;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-.project-card h3::before{content:'🚀';font-size:1.15rem}
-.project-card .badge{font-size:.72rem;background:rgba(0,212,255,.12);color:var(--accent);padding:.22rem .65rem;border-radius:10px;font-weight:600;border:1px solid rgba(0,212,255,.2)}
-.project-stack{font-size:.82rem;color:var(--accent2);font-weight:600;margin-bottom:.8rem}
-.project-card ul{list-style:none;margin-top:.6rem;display:flex;flex-direction:column;gap:.5rem}
-.project-card li{color:var(--text2);font-size:.91rem;padding-left:1.2rem;position:relative}
-.project-card li::before{content:'▹';position:absolute;left:0;color:var(--accent)}
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      background: var(--accent2);
+      top: -120px;
+      left: -100px
+    }
 
-/* ─── CONTACT ─── */
-.contact-content{text-align:center;max-width:720px;margin:0 auto}
-.contact-content p{color:var(--text2);font-size:1.05rem;margin-bottom:2rem}
-.contact-links{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;margin-bottom:2rem}
-.contact-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:1.2rem 1.7rem;display:flex;align-items:center;gap:.85rem;transition:transform .3s,border-color .3s,box-shadow .3s;backdrop-filter:blur(10px)}
-.contact-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 10px 28px rgba(0,212,255,.15)}
-.contact-card .icon{font-size:1.35rem}
-.contact-card .info{text-align:left}
-.contact-card .info small{color:var(--text3);font-size:.75rem;display:block}
-.contact-card .info div{color:var(--text);font-size:.9rem;font-weight:500}
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      background: var(--accent);
+      bottom: 10%;
+      right: -120px;
+      animation-delay: -6s
+    }
 
-/* ─── FOOTER ─── */
-footer{text-align:center;padding:2rem;color:var(--text3);font-size:.85rem;border-top:1px solid var(--glass-border);position:relative;z-index:1}
+    .orb-3 {
+      width: 340px;
+      height: 340px;
+      background: var(--pink);
+      top: 45%;
+      left: 35%;
+      opacity: .1;
+      animation-delay: -12s
+    }
 
-/* ─── REVEAL ─── */
-.reveal{opacity:0;transform:translateY(32px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
-.reveal.visible{opacity:1;transform:translateY(0)}
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .4s, box-shadow .4s, border-color .4s;
+      border-bottom: 1px solid transparent
+    }
 
-/* ─── ANIMATIONS ─── */
-@keyframes fadeUp{to{opacity:1;transform:translateY(0)}from{opacity:0;transform:translateY(22px)}}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-@keyframes scrollDot{0%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(14px)}}
-@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes spinGlow{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-@keyframes pulseGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
-@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-@keyframes orbDrift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(60px,40px) scale(1.15)}}
+    nav.scrolled {
+      background: rgba(6, 9, 17, .85);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .5);
+      border-bottom-color: var(--glass-border)
+    }
 
-/* ─── RESPONSIVE ─── */
-@media(max-width:900px){
-  .about-grid,.edu-cert-grid,.projects-grid{grid-template-columns:1fr}
-  .skills-grid{grid-template-columns:1fr}
-}
-@media(max-width:700px){
-  nav{padding:.8rem 1.2rem}
-  .nav-links{position:fixed;top:0;right:-100%;width:70%;height:100vh;flex-direction:column;background:rgba(6,9,17,.97);backdrop-filter:blur(20px);padding:5rem 2rem 2rem;gap:1.8rem;transition:right .4s}
-  .nav-links.open{right:0}
-  .hamburger{display:flex}
-  .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
-  .hamburger.active span:nth-child(2){opacity:0}
-  .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
-  section{padding:3.5rem 1.2rem}
-  .about-stats{grid-template-columns:1fr 1fr}
-  .contact-links{flex-direction:column;align-items:center}
-}
-</style>
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none
+    }
+
+    .nav-links a {
+      color: var(--text2);
+      font-size: .9rem;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 4px
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .3s
+    }
+
+    .nav-links a:hover {
+      color: var(--text)
+    }
+
+    .nav-links a:hover::after {
+      width: 100%
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      transition: transform .3s, opacity .3s
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6.5rem 2rem 4rem
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 20%, rgba(99, 102, 241, .16) 0%, transparent 60%), radial-gradient(ellipse at 70% 80%, rgba(0, 212, 255, .12) 0%, transparent 55%);
+      z-index: 0
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+      z-index: 0
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 860px
+    }
+
+    .hero-avatar-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 1.6rem;
+      opacity: 0;
+      animation: fadeUp .8s .15s forwards, floatSlow 5s ease-in-out 1s infinite
+    }
+
+    .hero-avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--pink), var(--accent));
+      animation: spinGlow 4s linear infinite;
+      z-index: 0
+    }
+
+    .hero-avatar-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 212, 255, .4), transparent 70%);
+      filter: blur(14px);
+      animation: pulseGlow 3s ease-in-out infinite;
+      z-index: -1
+    }
+
+    .hero-avatar {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--bg);
+      display: block
+    }
+
+    .hero-greeting {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: .8rem;
+      opacity: 0;
+      animation: fadeUp .8s .3s forwards
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp .8s .5s forwards
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--pink));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 6s ease infinite
+    }
+
+    .hero-title-line {
+      color: var(--text2);
+      font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+      font-weight: 400;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp .8s .7s forwards;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      flex-wrap: wrap
+    }
+
+    .typing-wrapper {
+      display: inline-block;
+      position: relative
+    }
+
+    #typed-text {
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1s infinite
+    }
+
+    .hero-tagline {
+      color: var(--text2);
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      opacity: 0;
+      animation: fadeUp .8s .9s forwards
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp .8s 1.1s forwards
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .8rem 1.9rem;
+      border-radius: 50px;
+      font-size: .95rem;
+      font-weight: 600;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      cursor: pointer;
+      border: none;
+      position: relative;
+      overflow: hidden
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(0, 212, 255, .25)
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 35px rgba(0, 212, 255, .45);
+      color: #fff
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, .03);
+      border: 1.5px solid var(--glass-border);
+      color: var(--text);
+      backdrop-filter: blur(8px)
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 212, 255, .15)
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      animation: fadeUp .8s 1.4s forwards;
+      z-index: 2
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 24px;
+      height: 38px;
+      border: 2px solid var(--text3);
+      border-radius: 12px;
+      position: relative
+    }
+
+    .scroll-indicator span::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: scrollDot 2s infinite
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 5.5rem 2rem;
+      position: relative;
+      z-index: 1
+    }
+
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem
+    }
+
+    .section-label {
+      font-size: .82rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: .5rem
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 800
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--bg2)
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 3rem;
+      align-items: center
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem
+    }
+
+    .stat-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      transition: transform .35s, border-color .35s, box-shadow .35s;
+      backdrop-filter: blur(10px)
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px rgba(0, 212, 255, .12)
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .stat-label {
+      font-size: .82rem;
+      color: var(--text3);
+      margin-top: .3rem;
+      font-weight: 500
+    }
+
+    .about-text {
+      color: var(--text2);
+      font-size: 1.02rem
+    }
+
+    .about-info {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      margin-top: 1.6rem
+    }
+
+    .about-info-item {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      color: var(--text2);
+      font-size: .95rem;
+      flex-wrap: wrap
+    }
+
+    .about-info-item .label {
+      color: var(--text3);
+      min-width: 90px;
+      font-weight: 600;
+      font-size: .85rem
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem
+    }
+
+    .skill-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      backdrop-filter: blur(12px);
+      transition: transform .35s, border-color .35s, box-shadow .35s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(0, 212, 255, .08), transparent 60%);
+      opacity: 0;
+      transition: opacity .35s;
+      pointer-events: none
+    }
+
+    .skill-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 42px rgba(0, 212, 255, .12)
+    }
+
+    .skill-card:hover::before {
+      opacity: 1
+    }
+
+    .skill-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: .7rem
+    }
+
+    .skill-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 212, 255, .25)
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem
+    }
+
+    .skill-tag {
+      background: rgba(0, 212, 255, .08);
+      border: 1px solid rgba(0, 212, 255, .16);
+      color: var(--accent);
+      padding: .35rem .8rem;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: 500;
+      transition: background .3s, transform .2s, box-shadow .2s
+    }
+
+    .skill-tag:hover {
+      background: rgba(0, 212, 255, .2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 212, 255, .2)
+    }
+
+    /* ─── EXPERIENCE ─── */
+    #experience {
+      background: var(--bg2)
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--pink), transparent)
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(30px)
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity .7s ease, transform .7s ease
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.5rem;
+      top: .4rem;
+      width: 14px;
+      height: 14px;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+      transform: translateX(-6px);
+      z-index: 1;
+      box-shadow: 0 0 12px var(--accent)
+    }
+
+    .timeline-date {
+      font-size: .85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: .4rem
+    }
+
+    .timeline-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      backdrop-filter: blur(12px);
+      transition: border-color .3s, box-shadow .3s
+    }
+
+    .timeline-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 36px rgba(0, 212, 255, .08)
+    }
+
+    .timeline-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: .3rem
+    }
+
+    .timeline-card .company {
+      color: var(--accent2);
+      font-weight: 600;
+      font-size: .95rem;
+      margin-bottom: 1rem
+    }
+
+    .timeline-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem
+    }
+
+    .timeline-card li {
+      color: var(--text2);
+      font-size: .93rem;
+      padding-left: 1.3rem;
+      position: relative
+    }
+
+    .timeline-card li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700
+    }
+
+    .timeline-card li strong {
+      color: var(--text)
+    }
+
+    /* ─── EDUCATION & CERTS ─── */
+    .edu-cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem
+    }
+
+    .info-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      transition: transform .35s, border-color .35s, box-shadow .35s
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 36px rgba(0, 212, 255, .1)
+    }
+
+    .info-card-label {
+      font-size: .8rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 1rem
+    }
+
+    .info-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: .3rem
+    }
+
+    .info-card p {
+      color: var(--text2);
+      font-size: .92rem;
+      margin-bottom: .3rem
+    }
+
+    .info-card .meta {
+      color: var(--text3);
+      font-size: .85rem
+    }
+
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: .9rem
+    }
+
+    .cert-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: .82rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 212, 255, .2)
+    }
+
+    .cert-info h4 {
+      font-size: .95rem;
+      font-weight: 600
+    }
+
+    .cert-info p {
+      color: var(--text3);
+      font-size: .85rem;
+      margin: 0
+    }
+
+    /* ─── PROJECTS ─── */
+    #projects {
+      background: var(--bg2)
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.6rem
+    }
+
+    .project-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      transition: transform .35s, border-color .35s, box-shadow .35s
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 40px rgba(0, 212, 255, .12)
+    }
+
+    .project-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: .6rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      flex-wrap: wrap
+    }
+
+    .project-card h3::before {
+      content: '🚀';
+      font-size: 1.15rem
+    }
+
+    .project-card .badge {
+      font-size: .72rem;
+      background: rgba(0, 212, 255, .12);
+      color: var(--accent);
+      padding: .22rem .65rem;
+      border-radius: 10px;
+      font-weight: 600;
+      border: 1px solid rgba(0, 212, 255, .2)
+    }
+
+    .project-stack {
+      font-size: .82rem;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: .8rem
+    }
+
+    .project-card ul {
+      list-style: none;
+      margin-top: .6rem;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem
+    }
+
+    .project-card li {
+      color: var(--text2);
+      font-size: .91rem;
+      padding-left: 1.2rem;
+      position: relative
+    }
+
+    .project-card li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent)
+    }
+
+    /* ─── CONTACT ─── */
+    .contact-content {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto
+    }
+
+    .contact-content p {
+      color: var(--text2);
+      font-size: 1.05rem;
+      margin-bottom: 2rem
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem
+    }
+
+    .contact-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 1.2rem 1.7rem;
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      backdrop-filter: blur(10px)
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px rgba(0, 212, 255, .15)
+    }
+
+    .contact-card .icon {
+      font-size: 1.35rem
+    }
+
+    .contact-card .info {
+      text-align: left
+    }
+
+    .contact-card .info small {
+      color: var(--text3);
+      font-size: .75rem;
+      display: block
+    }
+
+    .contact-card .info div {
+      color: var(--text);
+      font-size: .9rem;
+      font-weight: 500
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text3);
+      font-size: .85rem;
+      border-top: 1px solid var(--glass-border);
+      position: relative;
+      z-index: 1
+    }
+
+    /* ─── REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .75s cubic-bezier(.16, 1, .3, 1), transform .75s cubic-bezier(.16, 1, .3, 1)
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+
+      from {
+        opacity: 0;
+        transform: translateY(22px)
+      }
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    @keyframes scrollDot {
+      0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0)
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(14px)
+      }
+    }
+
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    @keyframes spinGlow {
+      0% {
+        transform: rotate(0deg)
+      }
+
+      100% {
+        transform: rotate(360deg)
+      }
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        opacity: .55;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.1)
+      }
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%
+      }
+
+      50% {
+        background-position: 100% 50%
+      }
+
+      100% {
+        background-position: 0% 50%
+      }
+    }
+
+    @keyframes orbDrift {
+      0% {
+        transform: translate(0, 0) scale(1)
+      }
+
+      100% {
+        transform: translate(60px, 40px) scale(1.15)
+      }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:900px) {
+
+      .about-grid,
+      .edu-cert-grid,
+      .projects-grid {
+        grid-template-columns: 1fr
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:700px) {
+      nav {
+        padding: .8rem 1.2rem
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        flex-direction: column;
+        background: rgba(6, 9, 17, .97);
+        backdrop-filter: blur(20px);
+        padding: 5rem 2rem 2rem;
+        gap: 1.8rem;
+        transition: right .4s
+      }
+
+      .nav-links.open {
+        right: 0
+      }
+
+      .hamburger {
+        display: flex
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px)
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px)
+      }
+
+      section {
+        padding: 3.5rem 1.2rem
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .contact-links {
+        flex-direction: column;
+        align-items: center
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div id="scroll-progress"></div>
+  <div id="scroll-progress"></div>
 
-<div class="ambient-orbs">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-</div>
-
-<!-- NAV -->
-<nav id="navbar">
-  <div class="nav-logo">AKR</div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#about" onclick="closeMenu()">About</a></li>
-    <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
-    <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
-    <li><a href="#education" onclick="closeMenu()">Education</a></li>
-    <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
-    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
-  </ul>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-content">
-    <div class="hero-avatar-wrap">
-      <img src="https://github.com/anil-ramavath.png" alt="Anil Kumar Ramavath" class="hero-avatar">
-    </div>
-    <div class="hero-greeting">Hello, I'm</div>
-    <h1><span>Anil Kumar</span> Ramavath</h1>
-    <div class="hero-title-line">
-      <span>I'm a</span>
-      <span class="typing-wrapper"><span id="typed-text"></span><span class="cursor"></span></span>
-    </div>
-    <p class="hero-tagline">4.6+ years bridging software development and enterprise operations across AWS, Azure, and Linux — driving Kubernetes orchestration, CI/CD automation, Terraform IaC, and 99.2% SLA reliability.</p>
-    <div class="hero-cta">
-      <a href="#contact" class="btn btn-primary">Get in Touch</a>
-      <a href="#experience" class="btn btn-outline">View Experience</a>
-      <a href="https://github.com/anil-ramavath" target="_blank" class="btn btn-outline">GitHub</a>
-    </div>
+  <div class="ambient-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
   </div>
-  <div class="scroll-indicator"><span></span></div>
-</section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-label">Professional Summary</div>
-      <h2 class="section-title">Who <span>I Am</span></h2>
-    </div>
-    <div class="about-grid">
-      <div class="reveal">
-        <p class="about-text">Resilient, execution-focused Cloud &amp; DevSecOps Engineer with <strong>4.6+ years of experience</strong> bridging software development and enterprise operations across AWS, Azure, and Linux environments.</p>
-        <p class="about-text" style="margin-top:1rem">Proven track record in driving CI/CD automation, Infrastructure as Code (Terraform, Ansible), Kubernetes container orchestration (EKS, AKS, Helm, GitOps), and Site Reliability Engineering (SRE) principles—ensuring high availability, low latency, disaster recovery, and 99.2% SLA compliance.</p>
-        <div class="about-info">
-          <div class="about-info-item"><span class="label">Name</span><span>Anil Kumar Ramavath</span></div>
-          <div class="about-info-item"><span class="label">Location</span><span>Hyderabad, India (Open to Immediate Relocation to Dubai, UAE)</span></div>
-          <div class="about-info-item"><span class="label">Email</span><span><a href="mailto:anil.ramavath.in@gmail.com">anil.ramavath.in@gmail.com</a></span></div>
-          <div class="about-info-item"><span class="label">Phone</span><span><a href="tel:+917569927015">+91-7569927015</a></span></div>
-          <div class="about-info-item"><span class="label">LinkedIn</span><span><a href="https://linkedin.com/in/anil-ramavath-in" target="_blank">linkedin.com/in/anil-ramavath-in</a></span></div>
-          <div class="about-info-item"><span class="label">GitHub</span><span><a href="https://github.com/anil-ramavath" target="_blank">github.com/anil-ramavath</a></span></div>
-        </div>
-      </div>
-      <div class="about-stats reveal">
-        <div class="stat-card"><div class="stat-number" data-target="4.6" data-suffix="+">4.6+</div><div class="stat-label">Years Experience</div></div>
-        <div class="stat-card"><div class="stat-number" data-target="1800" data-suffix="+">1,800+</div><div class="stat-label">Vulnerabilities Eliminated</div></div>
-        <div class="stat-card"><div class="stat-number" data-target="99.2" data-suffix="%">99.2%</div><div class="stat-label">SLA Compliance</div></div>
-        <div class="stat-card"><div class="stat-number" data-target="40" data-suffix="%">40%</div><div class="stat-label">Repeat Failures Cut</div></div>
-      </div>
-    </div>
-  </div>
-</section>
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">AKR</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" onclick="closeMenu()">About</a></li>
+      <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+      <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+      <li><a href="#education" onclick="closeMenu()">Education</a></li>
+      <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+      <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-label">Core Technical Skills</div>
-      <h2 class="section-title">Skills &amp; <span>Platforms</span></h2>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <div class="skill-card-title"><div class="skill-icon">☸</div>Container Platforms &amp; Orchestration</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Kubernetes (EKS, AKS)</span>
-          <span class="skill-tag">OpenShift (Fundamentals)</span>
-          <span class="skill-tag">Docker (Multi-Stage)</span>
-          <span class="skill-tag">Helm</span>
-          <span class="skill-tag">Argo CD (GitOps)</span>
-          <span class="skill-tag">Ingress</span>
-          <span class="skill-tag">RBAC</span>
-          <span class="skill-tag">IRSA</span>
-          <span class="skill-tag">Container Security</span>
-        </div>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-avatar-wrap">
+        <img src="https://github.com/anil-ramavath.png" alt="Anil Kumar Ramavath" class="hero-avatar">
       </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-title"><div class="skill-icon">☁</div>Cloud &amp; Infrastructure as Code</div>
-        <div class="skill-tags">
-          <span class="skill-tag">AWS (VPC, EC2, EKS, ECR, IAM)</span>
-          <span class="skill-tag">CloudFront &amp; Global Accelerator</span>
-          <span class="skill-tag">Azure (VNets, NSGs, Entra ID)</span>
-          <span class="skill-tag">Defender for Cloud &amp; Azure SQL</span>
-          <span class="skill-tag">Terraform (Modules &amp; State)</span>
-          <span class="skill-tag">Ansible</span>
-          <span class="skill-tag">Linux (RHEL)</span>
-          <span class="skill-tag">Bash &amp; Python</span>
-        </div>
+      <div class="hero-greeting">Hello, I'm</div>
+      <h1><span>Anil Kumar</span> Ramavath</h1>
+      <div class="hero-title-line">
+        <span>I'm a</span>
+        <span class="typing-wrapper"><span id="typed-text"></span><span class="cursor"></span></span>
       </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-title"><div class="skill-icon">🔐</div>CI/CD &amp; DevSecOps Automation</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Jenkins</span>
-          <span class="skill-tag">GitHub Actions</span>
-          <span class="skill-tag">Azure DevOps</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">Trivy</span>
-          <span class="skill-tag">SonarQube</span>
-          <span class="skill-tag">OWASP Dependency-Check</span>
-          <span class="skill-tag">OWASP ZAP</span>
-          <span class="skill-tag">Azure Key Vault</span>
-          <span class="skill-tag">Kubernetes Secrets</span>
-        </div>
-      </div>
-      <div class="skill-card reveal">
-        <div class="skill-card-title"><div class="skill-icon">📊</div>Observability, SRE &amp; Operations</div>
-        <div class="skill-tags">
-          <span class="skill-tag">Prometheus</span>
-          <span class="skill-tag">Grafana</span>
-          <span class="skill-tag">Loki</span>
-          <span class="skill-tag">CloudWatch &amp; Athena</span>
-          <span class="skill-tag">Azure Monitor</span>
-          <span class="skill-tag">Splunk &amp; Dynatrace</span>
-          <span class="skill-tag">HA &amp; Disaster Recovery</span>
-          <span class="skill-tag">Capacity Planning</span>
-          <span class="skill-tag">Incident &amp; Emergency Response</span>
-        </div>
+      <p class="hero-tagline">4.6+ years bridging software development and enterprise operations across AWS, Azure, and
+        Linux — driving Kubernetes orchestration, CI/CD automation, Terraform IaC, and 99.2% SLA reliability.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Get in Touch</a>
+        <a href="#experience" class="btn btn-outline">View Experience</a>
+        <a href="https://github.com/anil-ramavath" target="_blank" class="btn btn-outline">GitHub</a>
       </div>
     </div>
-  </div>
-</section>
+    <div class="scroll-indicator"><span></span></div>
+  </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-label">Career Path</div>
-      <h2 class="section-title">Professional <span>Experience</span></h2>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-label">Professional Summary</div>
+        <h2 class="section-title">Who <span>I Am</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="about-text">Resilient, execution-focused Cloud &amp; DevSecOps Engineer with <strong>4.6+ years of
+              experience</strong> bridging software development and enterprise operations across AWS, Azure, and Linux
+            environments.</p>
+          <p class="about-text" style="margin-top:1rem">Proven track record in driving CI/CD automation, Infrastructure
+            as Code (Terraform, Ansible), Kubernetes container orchestration (EKS, AKS, Helm, GitOps), and Site
+            Reliability Engineering (SRE) principles—ensuring high availability, low latency, disaster recovery, and
+            99.2% SLA compliance.</p>
+          <div class="about-info">
+            <div class="about-info-item"><span class="label">Name</span><span>Anil Kumar Ramavath</span></div>
+            <div class="about-info-item"><span class="label">Location</span><span>Hyderabad, India (Open to Immediate
+                Relocation to Dubai, UAE)</span></div>
+            <div class="about-info-item"><span class="label">Email</span><span><a
+                  href="mailto:anil.ramavath.in@gmail.com">anil.ramavath.in@gmail.com</a></span></div>
+            <div class="about-info-item"><span class="label">Phone</span><span><a
+                  href="tel:+917569927015">+91-7569927015</a></span></div>
+            <div class="about-info-item"><span class="label">LinkedIn</span><span><a
+                  href="https://linkedin.com/in/anil-ramavath-in"
+                  target="_blank">linkedin.com/in/anil-ramavath-in</a></span></div>
+            <div class="about-info-item"><span class="label">GitHub</span><span><a
+                  href="https://github.com/anil-ramavath" target="_blank">github.com/anil-ramavath</a></span></div>
+          </div>
+        </div>
+        <div class="about-stats reveal">
+          <div class="stat-card">
+            <div class="stat-number" data-target="4.6" data-suffix="+">4.6+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="1800" data-suffix="+">1,800+</div>
+            <div class="stat-label">Vulnerabilities Eliminated</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="99.2" data-suffix="%">99.2%</div>
+            <div class="stat-label">SLA Compliance</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="40" data-suffix="%">40%</div>
+            <div class="stat-label">Repeat Failures Cut</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">April 2022 — October 2026</div>
-        <div class="timeline-card">
-          <h3>DevOps Analyst (GIOC)</h3>
-          <div class="company">NTT DATA — Hyderabad, India</div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-label">Core Technical Skills</div>
+        <h2 class="section-title">Skills &amp; <span>Platforms</span></h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-card-title">
+            <div class="skill-icon">☸</div>Container Platforms &amp; Orchestration
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Kubernetes (EKS, AKS)</span>
+            <span class="skill-tag">OpenShift (Fundamentals)</span>
+            <span class="skill-tag">Docker (Multi-Stage)</span>
+            <span class="skill-tag">Helm</span>
+            <span class="skill-tag">Argo CD (GitOps)</span>
+            <span class="skill-tag">Ingress</span>
+            <span class="skill-tag">RBAC</span>
+            <span class="skill-tag">IRSA</span>
+            <span class="skill-tag">Container Security</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-card-title">
+            <div class="skill-icon">☁</div>Cloud &amp; Infrastructure as Code
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">AWS (VPC, EC2, EKS, ECR, IAM)</span>
+            <span class="skill-tag">CloudFront &amp; Global Accelerator</span>
+            <span class="skill-tag">Azure (VNets, NSGs, Entra ID)</span>
+            <span class="skill-tag">Defender for Cloud &amp; Azure SQL</span>
+            <span class="skill-tag">Terraform (Modules &amp; State)</span>
+            <span class="skill-tag">Ansible</span>
+            <span class="skill-tag">Linux (RHEL)</span>
+            <span class="skill-tag">Bash &amp; Python</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-card-title">
+            <div class="skill-icon">🔐</div>CI/CD &amp; DevSecOps Automation
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Jenkins</span>
+            <span class="skill-tag">GitHub Actions</span>
+            <span class="skill-tag">Azure DevOps</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">Trivy</span>
+            <span class="skill-tag">SonarQube</span>
+            <span class="skill-tag">OWASP Dependency-Check</span>
+            <span class="skill-tag">OWASP ZAP</span>
+            <span class="skill-tag">Azure Key Vault</span>
+            <span class="skill-tag">Kubernetes Secrets</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-card-title">
+            <div class="skill-icon">📊</div>Observability, SRE &amp; Operations
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag">Prometheus</span>
+            <span class="skill-tag">Grafana</span>
+            <span class="skill-tag">Loki</span>
+            <span class="skill-tag">CloudWatch &amp; Athena</span>
+            <span class="skill-tag">Azure Monitor</span>
+            <span class="skill-tag">Splunk &amp; Dynatrace</span>
+            <span class="skill-tag">HA &amp; Disaster Recovery</span>
+            <span class="skill-tag">Capacity Planning</span>
+            <span class="skill-tag">Incident &amp; Emergency Response</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-label">Career Path</div>
+        <h2 class="section-title">Professional <span>Experience</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">April 2022 — October 2026</div>
+          <div class="timeline-card">
+            <h3>DevOps Analyst (GIOC)</h3>
+            <div class="company">NTT DATA — Hyderabad, India</div>
+            <ul>
+              <li><strong>Containerization, GitOps &amp; CI/CD Engineering:</strong> Managed Helm chart deployments and
+                containerized application workloads across Kubernetes clusters; engineered automated Jenkins, GitHub
+                Actions, and Azure DevOps pipelines triggered by Git webhooks across Dev, Test, Staging, and controlled
+                Production release windows.</li>
+              <li><strong>Cloud Automation &amp; Infrastructure as Code:</strong> Provisioned, configured, and
+                maintained multi-cloud infrastructure across AWS and Azure using modular Terraform (remote state
+                management) and Ansible configuration playbooks under strict enterprise change-management controls.</li>
+              <li><strong>DevSecOps &amp; Vulnerability Resilience:</strong> Embedded Trivy container image scanning,
+                SonarQube static analysis, OWASP Dependency-Check (SCA), and OWASP ZAP (DAST) directly into CI/CD
+                pipelines; partnered with product and security teams to remediate 1,800+ critical and high
+                vulnerabilities (cutting critical findings by 60%) and automated monthly patching across 400+ Linux
+                (RHEL) and Windows nodes.</li>
+              <li><strong>Site Reliability Engineering (SRE) &amp; Emergency Response:</strong> Applied SRE principles
+                across availability, latency, capacity planning, and emergency response to sustain 99.2% SLA compliance
+                on mission-critical production systems; led cross-functional root-cause analyses (RCA) during
+                high-severity outages, reducing repeat incidents by 40%.</li>
+              <li><strong>Observability, Performance &amp; Cost Efficiency:</strong> Built end-to-end monitoring,
+                alerting, and log-analytics workflows using Prometheus, Grafana, Loki, CloudWatch, Azure Monitor, and
+                AWS Athena; improved application latency and throughput via AWS Global Accelerator, CloudFront, JWT
+                caching, and TLS optimization while reducing monthly cloud spend through capacity right-sizing.</li>
+              <li><strong>Identity, Access &amp; Compliance Governance:</strong> Enforced CIS Benchmark hardening,
+                least-privilege IAM policies, Microsoft Entra ID RBAC, Conditional Access, Azure Key Vault secret
+                management, and private-endpoint TLS database connectivity to maintain continuous audit and security
+                compliance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & CERTIFICATIONS -->
+  <section id="education">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-label">Background</div>
+        <h2 class="section-title">Education &amp; <span>Certifications</span></h2>
+      </div>
+      <div class="edu-cert-grid">
+        <div class="info-card reveal">
+          <div class="info-card-label">🎓 Education</div>
+          <h3>Bachelor of Technology (B.Tech)</h3>
+          <p>Electrical and Electronics Engineering</p>
+          <p>Institute of Aeronautical Engineering, Hyderabad</p>
+          <p class="meta">2023</p>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-card-label">📜 Certifications</div>
+          <div class="cert-list">
+            <div class="cert-item">
+              <div class="cert-badge">400</div>
+              <div class="cert-info">
+                <h4>AZ-400: Microsoft Certified</h4>
+                <p>DevOps Engineer Expert</p>
+              </div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-badge">AWS</div>
+              <div class="cert-info">
+                <h4>SAA-C03: AWS Certified</h4>
+                <p>Solutions Architect – Associate</p>
+              </div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-badge">104</div>
+              <div class="cert-info">
+                <h4>AZ-104: Microsoft Certified</h4>
+                <p>Azure Administrator Associate</p>
+              </div>
+            </div>
+            <div class="cert-item">
+              <div class="cert-badge">900</div>
+              <div class="cert-info">
+                <h4>AZ-900: Microsoft Certified</h4>
+                <p>Azure Fundamentals</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-label">Technical Depth &amp; Architecture Showcase</div>
+        <h2 class="section-title">Engineering <span>Projects</span></h2>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card reveal">
+          <h3>Enterprise-Grade DevSecOps &amp; Blue-Green Kubernetes Delivery Platform <span
+              class="badge">Architecture</span></h3>
+          <div class="project-stack">Kubernetes (EKS) · Docker · Jenkins · SonarQube · Trivy · Amazon ECR · Helm</div>
           <ul>
-            <li><strong>Containerization, GitOps &amp; CI/CD Engineering:</strong> Managed Helm chart deployments and containerized application workloads across Kubernetes clusters; engineered automated Jenkins, GitHub Actions, and Azure DevOps pipelines triggered by Git webhooks across Dev, Test, Staging, and controlled Production release windows.</li>
-            <li><strong>Cloud Automation &amp; Infrastructure as Code:</strong> Provisioned, configured, and maintained multi-cloud infrastructure across AWS and Azure using modular Terraform (remote state management) and Ansible configuration playbooks under strict enterprise change-management controls.</li>
-            <li><strong>DevSecOps &amp; Vulnerability Resilience:</strong> Embedded Trivy container image scanning, SonarQube static analysis, OWASP Dependency-Check (SCA), and OWASP ZAP (DAST) directly into CI/CD pipelines; partnered with product and security teams to remediate 1,800+ critical and high vulnerabilities (cutting critical findings by 60%) and automated monthly patching across 400+ Linux (RHEL) and Windows nodes.</li>
-            <li><strong>Site Reliability Engineering (SRE) &amp; Emergency Response:</strong> Applied SRE principles across availability, latency, capacity planning, and emergency response to sustain 99.2% SLA compliance on mission-critical production systems; led cross-functional root-cause analyses (RCA) during high-severity outages, reducing repeat incidents by 40%.</li>
-            <li><strong>Observability, Performance &amp; Cost Efficiency:</strong> Built end-to-end monitoring, alerting, and log-analytics workflows using Prometheus, Grafana, Loki, CloudWatch, Azure Monitor, and AWS Athena; improved application latency and throughput via AWS Global Accelerator, CloudFront, JWT caching, and TLS optimization while reducing monthly cloud spend through capacity right-sizing.</li>
-            <li><strong>Identity, Access &amp; Compliance Governance:</strong> Enforced CIS Benchmark hardening, least-privilege IAM policies, Microsoft Entra ID RBAC, Conditional Access, Azure Key Vault secret management, and private-endpoint TLS database connectivity to maintain continuous audit and security compliance.</li>
+            <li>Architected a 6-stage automated CI/CD pipeline enforcing shift-left container security (SonarQube SAST +
+              Trivy image scanning) before pushing hardened multi-stage Docker images to ECR.</li>
+            <li>Implemented zero-downtime blue-green Helm deployments on EKS with automated health probes and instant
+              rollback mechanisms to guarantee service continuity.</li>
+          </ul>
+        </div>
+        <div class="project-card reveal">
+          <h3>Multi-Cloud Infrastructure as Code &amp; GitOps Container Platform <span class="badge">Architecture</span>
+          </h3>
+          <div class="project-stack">Terraform · AWS (VPC, EKS, IAM) · Azure (VNet, VM) · Argo CD · Kubernetes RBAC
+          </div>
+          <ul>
+            <li>Engineered reusable Terraform modules with S3 remote state and DynamoDB state locking to provision
+              isolated multi-cloud network topologies.</li>
+            <li>Configured EKS IAM Roles for Service Accounts (IRSA), Kubernetes RBAC, namespace isolation, Ingress
+              routing, and declarative GitOps delivery with Argo CD.</li>
           </ul>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- EDUCATION & CERTIFICATIONS -->
-<section id="education">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-label">Background</div>
-      <h2 class="section-title">Education &amp; <span>Certifications</span></h2>
-    </div>
-    <div class="edu-cert-grid">
-      <div class="info-card reveal">
-        <div class="info-card-label">🎓 Education</div>
-        <h3>Bachelor of Technology (B.Tech)</h3>
-        <p>Electrical and Electronics Engineering</p>
-        <p>Institute of Aeronautical Engineering, Hyderabad</p>
-        <p class="meta">2023</p>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title">Let's <span>Connect</span></h2>
       </div>
-      <div class="info-card reveal">
-        <div class="info-card-label">📜 Certifications</div>
-        <div class="cert-list">
-          <div class="cert-item">
-            <div class="cert-badge">400</div>
-            <div class="cert-info">
-              <h4>AZ-400: Microsoft Certified</h4>
-              <p>DevOps Engineer Expert</p>
+      <div class="contact-content reveal">
+        <p>Open to Senior Technical DevOps, Container Platform, and SRE opportunities — with immediate relocation to
+          Dubai, UAE.</p>
+        <div class="contact-links">
+          <a href="mailto:anil.ramavath.in@gmail.com" class="contact-card">
+            <div class="icon">✉</div>
+            <div class="info"><small>Email</small>
+              <div>anil.ramavath.in@gmail.com</div>
             </div>
-          </div>
-          <div class="cert-item">
-            <div class="cert-badge">AWS</div>
-            <div class="cert-info">
-              <h4>SAA-C03: AWS Certified</h4>
-              <p>Solutions Architect – Associate</p>
+          </a>
+          <a href="tel:+917569927015" class="contact-card">
+            <div class="icon">📞</div>
+            <div class="info"><small>Phone</small>
+              <div>+91-7569927015</div>
             </div>
-          </div>
-          <div class="cert-item">
-            <div class="cert-badge">104</div>
-            <div class="cert-info">
-              <h4>AZ-104: Microsoft Certified</h4>
-              <p>Azure Administrator Associate</p>
+          </a>
+          <a href="https://linkedin.com/in/anil-ramavath-in" target="_blank" class="contact-card">
+            <div class="icon">🔗</div>
+            <div class="info"><small>LinkedIn</small>
+              <div>anil-ramavath-in</div>
             </div>
-          </div>
-          <div class="cert-item">
-            <div class="cert-badge">900</div>
-            <div class="cert-info">
-              <h4>AZ-900: Microsoft Certified</h4>
-              <p>Azure Fundamentals</p>
+          </a>
+          <a href="https://github.com/anil-ramavath" target="_blank" class="contact-card">
+            <div class="icon">💻</div>
+            <div class="info"><small>GitHub</small>
+              <div>anil-ramavath</div>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-label">Technical Depth &amp; Architecture Showcase</div>
-      <h2 class="section-title">Engineering <span>Projects</span></h2>
-    </div>
-    <div class="projects-grid">
-      <div class="project-card reveal">
-        <h3>Enterprise-Grade DevSecOps &amp; Blue-Green Kubernetes Delivery Platform <span class="badge">Architecture</span></h3>
-        <div class="project-stack">Kubernetes (EKS) · Docker · Jenkins · SonarQube · Trivy · Amazon ECR · Helm</div>
-        <ul>
-          <li>Architected a 6-stage automated CI/CD pipeline enforcing shift-left container security (SonarQube SAST + Trivy image scanning) before pushing hardened multi-stage Docker images to ECR.</li>
-          <li>Implemented zero-downtime blue-green Helm deployments on EKS with automated health probes and instant rollback mechanisms to guarantee service continuity.</li>
-        </ul>
-      </div>
-      <div class="project-card reveal">
-        <h3>Multi-Cloud Infrastructure as Code &amp; GitOps Container Platform <span class="badge">Architecture</span></h3>
-        <div class="project-stack">Terraform · AWS (VPC, EKS, IAM) · Azure (VNet, VM) · Argo CD · Kubernetes RBAC</div>
-        <ul>
-          <li>Engineered reusable Terraform modules with S3 remote state and DynamoDB state locking to provision isolated multi-cloud network topologies.</li>
-          <li>Configured EKS IAM Roles for Service Accounts (IRSA), Kubernetes RBAC, namespace isolation, Ingress routing, and declarative GitOps delivery with Argo CD.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Anil Kumar Ramavath. Built with precision.</p>
+  </footer>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-label">Get in Touch</div>
-      <h2 class="section-title">Let's <span>Connect</span></h2>
-    </div>
-    <div class="contact-content reveal">
-      <p>Open to Senior Technical DevOps, Container Platform, and SRE opportunities — with immediate relocation to Dubai, UAE.</p>
-      <div class="contact-links">
-        <a href="mailto:anil.ramavath.in@gmail.com" class="contact-card">
-          <div class="icon">✉</div>
-          <div class="info"><small>Email</small><div>anil.ramavath.in@gmail.com</div></div>
-        </a>
-        <a href="tel:+917569927015" class="contact-card">
-          <div class="icon">📞</div>
-          <div class="info"><small>Phone</small><div>+91-7569927015</div></div>
-        </a>
-        <a href="https://linkedin.com/in/anil-ramavath-in" target="_blank" class="contact-card">
-          <div class="icon">🔗</div>
-          <div class="info"><small>LinkedIn</small><div>anil-ramavath-in</div></div>
-        </a>
-        <a href="https://github.com/anil-ramavath" target="_blank" class="contact-card">
-          <div class="icon">💻</div>
-          <div class="info"><small>GitHub</small><div>anil-ramavath</div></div>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+  <script>
+    // Scroll progress & Navbar
+    const nav = document.getElementById('navbar');
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      progressBar.style.width = pct + '%';
+    });
 
-<!-- FOOTER -->
-<footer>
-  <p>&copy; 2026 Anil Kumar Ramavath. Built with precision.</p>
-</footer>
+    // Hamburger
+    const hamburger = document.getElementById('hamburger'), navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('open') });
+    function closeMenu() { hamburger.classList.remove('active'); navLinks.classList.remove('open') }
 
-<script>
-// Scroll progress & Navbar
-const nav=document.getElementById('navbar');
-const progressBar=document.getElementById('scroll-progress');
-window.addEventListener('scroll',()=>{
-  nav.classList.toggle('scrolled',window.scrollY>50);
-  const h=document.documentElement;
-  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
-  progressBar.style.width=pct+'%';
-});
-
-// Hamburger
-const hamburger=document.getElementById('hamburger'),navLinks=document.getElementById('navLinks');
-hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');navLinks.classList.toggle('open')});
-function closeMenu(){hamburger.classList.remove('active');navLinks.classList.remove('open')}
-
-// Typing effect
-const phrases=['Senior DevOps & Container Engineer','Kubernetes & GitOps Specialist','Terraform Multi-Cloud Architect','DevSecOps & CI/CD Engineer','Site Reliability Engineer (SRE)'];
-let pi=0,ci=0,deleting=false;
-const typedEl=document.getElementById('typed-text');
-function typeEffect(){
-  const current=phrases[pi];
-  if(!deleting){
-    typedEl.textContent=current.substring(0,ci+1);ci++;
-    if(ci===current.length){deleting=true;setTimeout(typeEffect,1800);return}
-    setTimeout(typeEffect,75);
-  }else{
-    typedEl.textContent=current.substring(0,ci-1);ci--;
-    if(ci===0){deleting=false;pi=(pi+1)%phrases.length;setTimeout(typeEffect,400);return}
-    setTimeout(typeEffect,35);
-  }
-}
-typeEffect();
-
-// Intersection Observer for staggered reveals
-const observer=new IntersectionObserver((entries)=>{
-  entries.forEach((e,idx)=>{
-    if(e.isIntersecting){
-      setTimeout(()=>e.target.classList.add('visible'),idx*70);
-      observer.unobserve(e.target);
-    }
-  });
-},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal,.timeline-item').forEach(el=>observer.observe(el));
-
-// Active nav link
-const sections=document.querySelectorAll('section[id]');
-const navLinksAll=document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll',()=>{
-  let current='';
-  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-220)current=s.getAttribute('id')});
-  navLinksAll.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+current?'var(--accent)':''});
-});
-
-// Cinematic Hero Particle Constellation
-const canvas=document.getElementById('hero-canvas');
-const ctx=canvas.getContext('2d');
-let particles=[];
-let mouse={x:null,y:null};
-function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
-resizeCanvas();
-window.addEventListener('resize',resizeCanvas);
-window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
-
-class Particle{
-  constructor(){
-    this.x=Math.random()*canvas.width;
-    this.y=Math.random()*canvas.height;
-    this.vx=(Math.random()-.5)*.45;
-    this.vy=(Math.random()-.5)*.45;
-    this.r=Math.random()*1.8+.8;
-  }
-  update(){
-    this.x+=this.vx;this.y+=this.vy;
-    if(this.x<0||this.x>canvas.width)this.vx*=-1;
-    if(this.y<0||this.y>canvas.height)this.vy*=-1;
-  }
-  draw(){
-    ctx.beginPath();
-    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
-    ctx.fillStyle='rgba(0,212,255,0.55)';
-    ctx.fill();
-  }
-}
-for(let i=0;i<65;i++)particles.push(new Particle());
-function animateParticles(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  for(let i=0;i<particles.length;i++){
-    particles[i].update();
-    particles[i].draw();
-    for(let j=i+1;j<particles.length;j++){
-      const dx=particles[i].x-particles[j].x;
-      const dy=particles[i].y-particles[j].y;
-      const dist=Math.sqrt(dx*dx+dy*dy);
-      if(dist<130){
-        ctx.beginPath();
-        ctx.strokeStyle=`rgba(99,102,241,${0.18*(1-dist/130)})`;
-        ctx.lineWidth=1;
-        ctx.moveTo(particles[i].x,particles[i].y);
-        ctx.lineTo(particles[j].x,particles[j].y);
-        ctx.stroke();
+    // Typing effect
+    const phrases = ['Senior DevOps & Container Engineer', 'Kubernetes & GitOps Specialist', 'Terraform Multi-Cloud Architect', 'DevSecOps & CI/CD Engineer', 'Site Reliability Engineer (SRE)'];
+    let pi = 0, ci = 0, deleting = false;
+    const typedEl = document.getElementById('typed-text');
+    function typeEffect() {
+      const current = phrases[pi];
+      if (!deleting) {
+        typedEl.textContent = current.substring(0, ci + 1); ci++;
+        if (ci === current.length) { deleting = true; setTimeout(typeEffect, 1800); return }
+        setTimeout(typeEffect, 75);
+      } else {
+        typedEl.textContent = current.substring(0, ci - 1); ci--;
+        if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; setTimeout(typeEffect, 400); return }
+        setTimeout(typeEffect, 35);
       }
     }
-    if(mouse.x!==null){
-      const dx=particles[i].x-mouse.x;
-      const dy=particles[i].y-mouse.y;
-      const dist=Math.sqrt(dx*dx+dy*dy);
-      if(dist<150){
+    typeEffect();
+
+    // Intersection Observer for staggered reveals
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, idx) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), idx * 70);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal,.timeline-item').forEach(el => observer.observe(el));
+
+    // Active nav link
+    const sections = document.querySelectorAll('section[id]');
+    const navLinksAll = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 220) current = s.getAttribute('id') });
+      navLinksAll.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '' });
+    });
+
+    // Cinematic Hero Particle Constellation
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouse = { x: null, y: null };
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY });
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - .5) * .45;
+        this.vy = (Math.random() - .5) * .45;
+        this.r = Math.random() * 1.8 + .8;
+      }
+      update() {
+        this.x += this.vx; this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      draw() {
         ctx.beginPath();
-        ctx.strokeStyle=`rgba(0,212,255,${0.25*(1-dist/150)})`;
-        ctx.lineWidth=1;
-        ctx.moveTo(particles[i].x,particles[i].y);
-        ctx.lineTo(mouse.x,mouse.y);
-        ctx.stroke();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,212,255,0.55)';
+        ctx.fill();
       }
     }
-  }
-  requestAnimationFrame(animateParticles);
-}
-animateParticles();
-</script>
+    for (let i = 0; i < 65; i++)particles.push(new Particle());
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(99,102,241,${0.18 * (1 - dist / 130)})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+        if (mouse.x !== null) {
+          const dx = particles[i].x - mouse.x;
+          const dy = particles[i].y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0,212,255,${0.25 * (1 - dist / 150)})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
 </body>
+
 </html>
