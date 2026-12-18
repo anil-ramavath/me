@@ -61,6 +61,13 @@
 
 ---
 
+### 🚀 Featured Projects
+- **Enterprise-Grade DevSecOps & Blue-Green Kubernetes Delivery Platform** — `Kubernetes (EKS)` · `Docker` · `Jenkins` · `SonarQube` · `Trivy` · `Amazon ECR` · `Helm`
+- **Multi-Cloud Infrastructure as Code & GitOps Container Platform** — `Terraform` · `AWS` · `Azure` · `Argo CD` · `Kubernetes RBAC`
+- **VProfile Multi-Tier AWS Cloud Architecture** — Deployed a 4-tier stack (`vprofile-app01`, `vprofile-db01`, `vprofile-memcache`, `vprofile-rabbit-mq`) on AWS EC2 with layered Security Groups (`vprofile-elb-sg`, `vprofile-app-sg`, `vprofile-backend-sg`) and Route 53 DNS routing.
+
+---
+
 ### 📊 GitHub Stats
 <p align="center">
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=anil-ramavath&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
